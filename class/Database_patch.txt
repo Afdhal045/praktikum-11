@@ -1,0 +1,13 @@
+Tambahkan method publik ini ke dalam class Database (class/Database.php),
+agar properti koneksi tetap private/protected (enkapsulasi terjaga):
+
+    public function getConnection(): mysqli
+    {
+        return $this->conn;   // sesuaikan nama properti koneksi Anda
+    }
+
+Pada index.php, daftarkan route 'artikel/api-demo' ke whitelist halaman,
+mengikuti pola route yang sudah dipakai di Praktikum 10-11, misalnya:
+
+    $allowed = ['artikel/index', 'artikel/tambah', 'artikel/ubah',
+                'artikel/hapus', 'artikel/api-demo', /* ... */];
